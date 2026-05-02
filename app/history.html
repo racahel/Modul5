@@ -1,0 +1,15 @@
+<script>
+$(document).ready(function(){
+    LoanService.getHistory().done(res=>{
+        res.data.forEach(l=>{
+            $('#data').append(`
+                <tr>
+                    <td>${l.book.title}</td>
+                    <td>${l.status}</td>
+                    <td>${l.fine || 0}</td>
+                </tr>
+            `);
+        });
+    });
+});
+</script>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script src="../services/app.js"></script>
+<script src="../services/bookService.js"></script>
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+<div class="card p-4 shadow">
+
+<h3>Tambah Buku</h3>
+
+<form id="formAdd">
+<input class="form-control mb-2" id="title" placeholder="Judul">
+<input class="form-control mb-2" id="author" placeholder="Author">
+<input class="form-control mb-2" id="stock" type="number" placeholder="Stock">
+
+<button class="btn btn-success w-100">Tambah</button>
+</form>
+
+</div>
+</div>
+
+<script>
+$('#formAdd').submit(function(e){
+    e.preventDefault();
+
+    BookService.createBook({
+        title: $('#title').val(),
+        author: $('#author').val(),
+        stock: $('#stock').val()
+    })
+    .done(()=>{
+        alert("Buku berhasil ditambahkan");
+        window.location.href="dashboard.html";
+    })
+    .fail(err=>{
+        alert(err.responseJSON?.message);
+    });
+});
+</script>
+
+</body>
+</html>

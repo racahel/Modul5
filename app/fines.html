@@ -1,0 +1,24 @@
+<script>
+$(document).ready(function(){
+    FineService.getFines().done(res=>{
+        res.data.forEach(f=>{
+            $('#fines').append(`
+                <tr>
+                    <td>${f.amount}</td>
+                    <td>${f.status}</td>
+                    <td>
+                        <button onclick="pay('${f._id}')">Bayar</button>
+                    </td>
+                </tr>
+            `);
+        });
+    });
+});
+
+function pay(id){
+    FineService.payFine(id).done(()=>{
+        alert("Denda dibayar");
+        location.reload();
+    });
+}
+</script>
